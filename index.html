@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UFC ZONE - UFC 팬을 위한 허브</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+      background: #0a0a0f;
+      color: #e0e0e0;
+      min-height: 100vh;
+    }
+
+    /* ── 헤더 ── */
+    header {
+      background: linear-gradient(135deg, #1a1a2e 0%, #0f0f1a 100%);
+      border-bottom: 2px solid #c8102e;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: #c8102e;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 2px;
+    }
+
+    .logo-text span { color: #c8102e; }
+
+    .header-nav {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .header-nav a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .header-nav a:hover { color: #c8102e; }
+
+    /* ── 시계 ── */
+    .clock-box {
+      background: #111125;
+      border: 1px solid #2a2a4a;
+      border-radius: 10px;
+      padding: 8px 16px;
+      text-align: right;
+      min-width: 180px;
+    }
+
+    .clock-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .clock-label {
+      font-size: 10px;
+      color: #888;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .clock-time {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-date {
+      font-size: 10px;
+      color: #aaa;
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    /* ── 검색창 ── */
+    .search-section {
+      background: linear-gradient(180deg, #0f0f1a 0%, #12121f 100%);
+      padding: 20px 24px;
+      border-bottom: 1px solid #1e1e3a;
+    }
+
+    .search-wrap {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      padding: 14px 56px 14px 22px;
+      border-radius: 40px;
+      border: 2px solid #2a2a5a;
+      background: #1a1a30;
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-wrap input::placeholder { color: #666; }
+
+    .search-wrap input:focus {
+      border-color: #c8102e;
+      box-shadow: 0 0 0 3px rgba(200,16,46,0.15);
+    }
+
+    .search-btn {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #c8102e;
+      border: none;
+      border-radius: 30px;
+      padding: 8px 20px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .search-btn:hover { background: #e01535; }
+
+    .search-tags {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .search-tag {
+      background: #1e1e35;
+      border: 1px solid #2e2e55;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: #888;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .search-tag:hover { border-color: #c8102e; color: #c8102e; }
+
+    /* ── 메인 콘텐츠 ── */
+    .main-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px 24px;
+    }
+
+    /* ── 3단 레이아웃 ── */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1fr 280px 260px;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    /* ── 배너 캐러셀 ── */
+    .banner-section { position: relative; height: 100%; }
+
+    .carousel {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      height: 100%;
+      min-height: 320px;
+    }
+
+    .carousel-slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    .carousel-slide.active { display: block; }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.55);
+    }
+
+    .slide-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 30px 24px 20px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.85));
+    }
+
+    .slide-category {
+      display: inline-block;
+      background: #c8102e;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .slide-title {
+      font-size: 21px;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.3;
+      text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    }
+
+    .carousel-dots {
+      position: absolute;
+      bottom: 12px;
+      right: 16px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.4);
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .dot.active { background: #c8102e; transform: scale(1.3); }
+
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      border: none;
+      color: #fff;
+      font-size: 20px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 10;
+      transition: background 0.2s;
+    }
+
+    .carousel-btn:hover { background: rgba(200,16,46,0.7); }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+
+    /* ── 사이드 박스 공통 ── */
+    .side-box {
+      background: #12121f;
+      border: 1px solid #1e1e35;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .box-header {
+      background: linear-gradient(135deg, #1e1e35, #161628);
+      padding: 13px 16px;
+      border-bottom: 2px solid #c8102e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .box-header-icon { font-size: 16px; }
+
+    .box-header-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .box-body {
+      padding: 12px;
+      flex: 1;
+      overflow-y: auto;
+    }
+
+    /* ── 경기 결과 ── */
+    .result-item {
+      background: #1a1a2e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      border-left: 3px solid #c8102e;
+    }
+
+    .result-item:last-child { margin-bottom: 0; }
+
+    .result-event {
+      font-size: 10px;
+      color: #888;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .result-fighters {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fighter-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #e0e0e0;
+      flex: 1;
+    }
+
+    .fighter-name.winner { color: #f0c040; }
+
+    .vs-badge {
+      font-size: 10px;
+      color: #c8102e;
+      font-weight: 900;
+    }
+
+    .result-method {
+      font-size: 10px;
+      color: #888;
+      text-align: center;
+      margin-top: 5px;
+    }
+
+    .result-method span { color: #c8102e; font-weight: 700; }
+
+    /* ── 경기 일정 ── */
+    .schedule-item {
+      background: #1a1a2e;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+    }
+
+    .schedule-item:last-child { margin-bottom: 0; }
+
+    .schedule-date {
+      font-size: 10px;
+      color: #c8102e;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+
+    .schedule-event {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .schedule-main {
+      font-size: 11px;
+      color: #aaa;
+    }
+
+    .schedule-badge {
+      display: inline-block;
+      background: #1e3a1e;
+      color: #4caf50;
+      border: 1px solid #2d5a2d;
+      font-size: 9px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      margin-top: 4px;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── 텍스트 뉴스 헤드라인 ── */
+    .news-headline-section {
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 18px;
+      background: #c8102e;
+      border-radius: 2px;
+    }
+
+    .headline-list {
+      background: #12121f;
+      border: 1px solid #1e1e35;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .headline-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 18px;
+      border-bottom: 1px solid #1e1e35;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .headline-item:last-child { border-bottom: none; }
+    .headline-item:hover { background: #1a1a2e; }
+
+    .headline-num {
+      font-size: 18px;
+      font-weight: 900;
+      color: #2a2a4a;
+      min-width: 28px;
+      line-height: 1;
+      padding-top: 2px;
+    }
+
+    .headline-item:nth-child(-n+3) .headline-num { color: #c8102e; }
+
+    .headline-category {
+      font-size: 10px;
+      background: #1e1e35;
+      color: #888;
+      border-radius: 4px;
+      padding: 2px 7px;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    .headline-text {
+      font-size: 13px;
+      color: #ddd;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .headline-text strong { color: #fff; font-weight: 700; }
+
+    .headline-time {
+      font-size: 11px;
+      color: #555;
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* ── 하단 3단 콘텐츠 ── */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .content-card {
+      background: #12121f;
+      border: 1px solid #1e1e35;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .content-card .box-header { border-bottom-width: 1px; }
+
+    /* ── 랭킹 ── */
+    .rank-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 14px;
+      border-bottom: 1px solid #1a1a2e;
+      transition: background 0.15s;
+    }
+
+    .rank-item:hover { background: #1a1a2e; }
+    .rank-item:last-child { border-bottom: none; }
+
+    .rank-num {
+      font-size: 13px;
+      font-weight: 900;
+      color: #555;
+      min-width: 22px;
+    }
+
+    .rank-item:nth-child(1) .rank-num { color: #f0c040; }
+    .rank-item:nth-child(2) .rank-num { color: #c0c0c0; }
+    .rank-item:nth-child(3) .rank-num { color: #cd7f32; }
+
+    .rank-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ddd;
+      flex: 1;
+    }
+
+    .rank-record {
+      font-size: 11px;
+      color: #888;
+    }
+
+    .rank-flag { font-size: 14px; }
+
+    /* ── 체중 탭 ── */
+    .weight-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid #1e1e35;
+      overflow-x: auto;
+    }
+
+    .weight-tab {
+      padding: 7px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #666;
+      cursor: pointer;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .weight-tab.active { color: #c8102e; border-bottom-color: #c8102e; }
+
+    /* ── 트위터 피드 스타일 ── */
+    .tweet-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid #1a1a2e;
+    }
+
+    .tweet-item:last-child { border-bottom: none; }
+
+    .tweet-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .tweet-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #c8102e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .tweet-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ddd;
+    }
+
+    .tweet-handle {
+      font-size: 11px;
+      color: #555;
+    }
+
+    .tweet-time {
+      font-size: 10px;
+      color: #555;
+      margin-left: auto;
+    }
+
+    .tweet-body {
+      font-size: 12px;
+      color: #bbb;
+      line-height: 1.5;
+    }
+
+    /* ── 통계 카드 ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px;
+    }
+
+    .stat-item {
+      background: #1a1a2e;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 22px;
+      font-weight: 900;
+      color: #c8102e;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #777;
+      margin-top: 4px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* ── 푸터 ── */
+    footer {
+      background: #080810;
+      border-top: 1px solid #1e1e35;
+      padding: 24px;
+      text-align: center;
+      color: #444;
+      font-size: 12px;
+    }
+
+    footer a { color: #666; text-decoration: none; }
+    footer a:hover { color: #c8102e; }
+
+    .footer-links { display: flex; gap: 20px; justify-content: center; margin-bottom: 10px; }
+
+    /* ── 스크롤바 ── */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: #2a2a4a; border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: #c8102e; }
+
+    /* ── 반응형 ── */
+    @media (max-width: 1100px) {
+      .top-grid { grid-template-columns: 1fr 260px; }
+      .top-grid > *:last-child { grid-column: 1 / -1; }
+      .bottom-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 700px) {
+      .top-grid, .bottom-grid { grid-template-columns: 1fr; }
+      .header-nav { display: none; }
+    }
+
+    /* ── 라이브 뱃지 ── */
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #c8102e;
+      color: #fff;
+      font-size: 9px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 1px;
+      animation: pulse 1.5s infinite;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      animation: blink 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.8; }
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ── 더보기 버튼 ── */
+    .more-btn {
+      display: block;
+      width: calc(100% - 24px);
+      margin: 10px 12px 12px;
+      padding: 8px;
+      background: transparent;
+      border: 1px solid #2a2a4a;
+      border-radius: 8px;
+      color: #888;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      letter-spacing: 0.5px;
+    }
+
+    .more-btn:hover { border-color: #c8102e; color: #c8102e; background: rgba(200,16,46,0.05); }
+
+    /* ── UFC 공식 로고 ── */
+    .ufc-official-logo {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(200,16,46,0.4));
+    }
+    .logo-divider {
+      width: 1px;
+      height: 28px;
+      background: #3a3a5a;
+      margin: 0 2px;
+    }
+
+    /* ── 선수 사진 (랭킹) ── */
+    .fighter-photo-wrap {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #1e1e35;
+      border: 2px solid #2a2a4a;
+      transition: border-color 0.2s;
+    }
+    .rank-item:hover .fighter-photo-wrap { border-color: #c8102e; }
+    .fighter-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    /* ── TVN 유튜브 영상 스트립 ── */
+    .yt-strip-section { margin-bottom: 20px; }
+
+    .yt-strip {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      scroll-snap-type: x mandatory;
+    }
+    .yt-strip::-webkit-scrollbar { height: 4px; }
+
+    .yt-card {
+      flex-shrink: 0;
+      width: 240px;
+      background: #12121f;
+      border: 1px solid #1e1e35;
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+      scroll-snap-align: start;
+    }
+    .yt-card:hover { border-color: #c8102e; transform: translateY(-3px); }
+
+    .yt-thumb {
+      position: relative;
+      height: 135px;
+      overflow: hidden;
+      background: #1a1a2e;
+    }
+    .yt-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.75);
+      transition: filter 0.25s;
+    }
+    .yt-card:hover .yt-thumb img { filter: brightness(1); }
+
+    .yt-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 46px;
+      height: 46px;
+      background: rgba(200,16,46,0.88);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .yt-card:hover .yt-play { background: #c8102e; transform: translate(-50%, -50%) scale(1.12); }
+
+    .yt-channel-badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: rgba(0,0,0,0.72);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 4px;
+      letter-spacing: 0.5px;
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+    .yt-duration {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 3px;
+    }
+    .yt-info { padding: 10px 12px 12px; }
+    .yt-event {
+      font-size: 10px;
+      color: #c8102e;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 4px;
+    }
+    .yt-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ddd;
+      line-height: 1.4;
+    }
+    .yt-card:hover .yt-title { color: #fff; }
+
+    /* ── 하이라이트 썸네일 스트립 ── */
+    .hl-strip {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 0 12px 10px;
+      scroll-snap-type: x mandatory;
+    }
+    .hl-strip::-webkit-scrollbar { height: 3px; }
+
+    .hl-card {
+      flex-shrink: 0;
+      width: 155px;
+      text-decoration: none;
+      scroll-snap-align: start;
+    }
+    .hl-thumb {
+      position: relative;
+      height: 88px;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 6px;
+      background: #1a1a2e;
+    }
+    .hl-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.7);
+      transition: filter 0.2s;
+    }
+    .hl-card:hover .hl-thumb img { filter: brightness(1); }
+    .hl-play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      background: rgba(200,16,46,0.88);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: #fff;
+    }
+    .hl-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: #aaa;
+      line-height: 1.35;
+    }
+    .hl-card:hover .hl-title { color: #fff; }
+  </style>
+</head>
+<body>
+
+<!-- ────────────── 헤더 ────────────── -->
+<header>
+  <div class="logo">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/UFC_Logo.svg/120px-UFC_Logo.svg.png"
+         class="ufc-official-logo" alt="UFC Official Logo" />
+    <div class="logo-divider"></div>
+    <div class="logo-text">UFC <span>ZONE</span></div>
+  </div>
+
+  <nav class="header-nav">
+    <a href="#">뉴스</a>
+    <a href="#">경기 결과</a>
+    <a href="#">일정</a>
+    <a href="#">랭킹</a>
+    <a href="#">파이터</a>
+    <a href="#">영상</a>
+  </nav>
+
+  <div class="clock-box" id="clockBox">
+    <div class="clock-row">
+      <span class="clock-label">🇰🇷 KST</span>
+      <span class="clock-time" id="clockKST">--:--:--</span>
+    </div>
+    <div class="clock-row">
+      <span class="clock-label">🇺🇸 ET</span>
+      <span class="clock-time" id="clockET">--:--:--</span>
+    </div>
+    <div class="clock-date" id="clockDate">----. --. --.</div>
+  </div>
+</header>
+
+<!-- ────────────── 검색창 ────────────── -->
+<div class="search-section">
+  <div class="search-wrap">
+    <input type="text" id="searchInput" placeholder="🔍  파이터, 이벤트, 뉴스 검색..." />
+    <button class="search-btn" onclick="doSearch()">검색</button>
+  </div>
+  <div class="search-tags">
+    <span class="search-tag" onclick="setSearch('존 존스')">존 존스</span>
+    <span class="search-tag" onclick="setSearch('이스타 아데산야')">이스타 아데산야</span>
+    <span class="search-tag" onclick="setSearch('코너 맥그리거')">코너 맥그리거</span>
+    <span class="search-tag" onclick="setSearch('알렉산더 볼카노프스키')">알렉산더 볼카노프스키</span>
+    <span class="search-tag" onclick="setSearch('UFC 311')">UFC 311</span>
+    <span class="search-tag" onclick="setSearch('챔피언십')">챔피언십</span>
+    <span class="search-tag" onclick="setSearch('KO')">KO</span>
+  </div>
+</div>
+
+<!-- ────────────── 메인 ────────────── -->
+<div class="main-content">
+
+  <!-- 3단 상단 -->
+  <div class="top-grid">
+
+    <!-- 배너 캐러셀 -->
+    <div class="banner-section">
+      <div class="carousel" id="carousel">
+
+        <div class="carousel-slide active">
+          <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?w=900&q=80" alt="UFC" />
+          <div class="slide-overlay">
+            <span class="slide-category">메인 이벤트</span>
+            <div class="slide-title">존 존스 vs. 스티프 미오치치 헤비급 타이틀전<br>UFC 309 하이라이트 결산</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1614680376739-414d95ff43df?w=900&q=80" alt="UFC" />
+          <div class="slide-overlay">
+            <span class="slide-category">속보</span>
+            <div class="slide-title">이스타 아데산야, UFC 310 복귀 확정<br>"더 강해진 모습으로 돌아왔다"</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1601412436009-d964bd02edbc?w=900&q=80" alt="UFC" />
+          <div class="slide-overlay">
+            <span class="slide-category">분석</span>
+            <div class="slide-title">코너 맥그리거 컴백 카운트다운<br>부상 회복 현황 & 예상 복귀 시기</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1535930749574-1399327ce78f?w=900&q=80" alt="UFC" />
+          <div class="slide-overlay">
+            <span class="slide-category">인터뷰</span>
+            <div class="slide-title">볼카노프스키, 페더급 5차 방어 성공<br>"나는 역대 최고의 파이터다"</div>
+          </div>
+        </div>
+
+        <div class="carousel-slide">
+          <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=900&q=80" alt="UFC" />
+          <div class="slide-overlay">
+            <span class="slide-category">랭킹</span>
+            <div class="slide-title">2026 파운드포파운드 최신 랭킹 발표<br>이슬람 마카체프 1위 굳건히 유지</div>
+          </div>
+        </div>
+
+        <button class="carousel-btn prev" onclick="moveSlide(-1)">&#8249;</button>
+        <button class="carousel-btn next" onclick="moveSlide(1)">&#8250;</button>
+
+        <div class="carousel-dots" id="dots"></div>
+      </div>
+    </div>
+
+    <!-- 오늘의 경기 결과 -->
+    <div class="side-box">
+      <div class="box-header">
+        <span class="box-header-icon">🏆</span>
+        <span class="box-header-title">최근 경기 결과</span>
+      </div>
+      <div class="box-body">
+
+        <div class="result-item">
+          <div class="result-event">UFC 311 · 헤비급 타이틀</div>
+          <div class="result-fighters">
+            <span class="fighter-name winner">존 존스</span>
+            <span class="vs-badge">VS</span>
+            <span class="fighter-name">스티프 미오치치</span>
+          </div>
+          <div class="result-method">승리방법: <span>KO (펀치)</span> · R3 4:22</div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-event">UFC 311 · 라이트급</div>
+          <div class="result-fighters">
+            <span class="fighter-name winner">이슬람 마카체프</span>
+            <span class="vs-badge">VS</span>
+            <span class="fighter-name">더스틴 포이리에</span>
+          </div>
+          <div class="result-method">승리방법: <span>서브미션</span> · R2 1:58</div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-event">UFC Fight Night · 웰터급</div>
+          <div class="result-fighters">
+            <span class="fighter-name winner">레온 에드워즈</span>
+            <span class="vs-badge">VS</span>
+            <span class="fighter-name">숀 오말리</span>
+          </div>
+          <div class="result-method">승리방법: <span>판정 (만장일치)</span> · 5R</div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-event">UFC Fight Night · 미들급</div>
+          <div class="result-fighters">
+            <span class="fighter-name winner">드라이커스 뒤플레시</span>
+            <span class="vs-badge">VS</span>
+            <span class="fighter-name">로버트 위태커</span>
+          </div>
+          <div class="result-method">승리방법: <span>KO (킥)</span> · R1 2:11</div>
+        </div>
+
+        <div class="result-item">
+          <div class="result-event">UFC Fight Night · 페더급</div>
+          <div class="result-fighters">
+            <span class="fighter-name winner">막스 할로웨이</span>
+            <span class="vs-badge">VS</span>
+            <span class="fighter-name">아르놀드 알렌</span>
+          </div>
+          <div class="result-method">승리방법: <span>TKO (펀치)</span> · R4 3:50</div>
+        </div>
+
+      </div>
+      <button class="more-btn">더보기 →</button>
+    </div>
+
+    <!-- 경기 일정 -->
+    <div class="side-box">
+      <div class="box-header">
+        <span class="box-header-icon">📅</span>
+        <span class="box-header-title">경기 일정</span>
+      </div>
+      <div class="box-body">
+
+        <div class="schedule-item">
+          <div class="schedule-date">2026.05.17 (일) KST 12:00</div>
+          <div class="schedule-event">UFC Fight Night 245</div>
+          <div class="schedule-main">페레이라 vs. 프로차즈카 II</div>
+          <span class="schedule-badge">D-5 · 라스베이거스</span>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-date">2026.05.31 (일) KST 13:00</div>
+          <div class="schedule-event">UFC 313</div>
+          <div class="schedule-main">마카체프 vs. 베일 (라이트급 타이틀)</div>
+          <span class="schedule-badge">D-19 · 앱스</span>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-date">2026.06.14 (일) KST 12:00</div>
+          <div class="schedule-event">UFC Fight Night 246</div>
+          <div class="schedule-main">아데산야 vs. 코스타 III</div>
+          <span class="schedule-badge">D-33 · 라스베이거스</span>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-date">2026.06.28 (일) KST 13:00</div>
+          <div class="schedule-event">UFC 314</div>
+          <div class="schedule-main">볼카노프스키 vs. 도파치 (타이틀)</div>
+          <span class="schedule-badge">D-47 · T-Mobile 아레나</span>
+        </div>
+
+        <div class="schedule-item">
+          <div class="schedule-date">2026.07.12 (일) KST 12:00</div>
+          <div class="schedule-event">UFC Fight Night 247</div>
+          <div class="schedule-main">챔프 TBD · 미들급 타이틀 도전자전</div>
+          <span class="schedule-badge">D-61 · 미정</span>
+        </div>
+
+      </div>
+      <button class="more-btn">전체 일정 →</button>
+    </div>
+
+  </div>
+
+  <!-- TVN 스포츠 YouTube 영상 스트립 -->
+  <div class="yt-strip-section">
+    <div class="section-title">📺 TVN 스포츠 · UFC 공식 경기 영상</div>
+    <div class="yt-strip">
+
+      <a class="yt-card" href="https://www.youtube.com/watch?v=fcXu0cW0Ro8" target="_blank" rel="noopener">
+        <div class="yt-thumb">
+          <img src="https://i.ytimg.com/vi/fcXu0cW0Ro8/mqdefault.jpg" alt="UFC 309" />
+          <span class="yt-channel-badge">TVN 스포츠</span>
+          <div class="yt-play">▶</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-event">UFC 309</div>
+          <div class="yt-title">존 존스 vs. 스티프 미오치치 전경기</div>
+        </div>
+      </a>
+
+      <a class="yt-card" href="https://youtu.be/WJQAZSC7Ww4" target="_blank" rel="noopener">
+        <div class="yt-thumb">
+          <img src="https://i.ytimg.com/vi/WJQAZSC7Ww4/mqdefault.jpg" alt="UFC 311" />
+          <span class="yt-channel-badge">TVN 스포츠</span>
+          <div class="yt-play">▶</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-event">UFC 311</div>
+          <div class="yt-title">마카체프 vs. 포이리에 전경기</div>
+        </div>
+      </a>
+
+      <a class="yt-card" href="https://www.youtube.com/watch?v=k3NJ4CLznKc" target="_blank" rel="noopener">
+        <div class="yt-thumb">
+          <img src="https://i.ytimg.com/vi/k3NJ4CLznKc/mqdefault.jpg" alt="UFC 303" />
+          <span class="yt-channel-badge">TVN 스포츠</span>
+          <div class="yt-play">▶</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-event">UFC 303</div>
+          <div class="yt-title">페레이라 vs. 프로차즈카 2차전</div>
+        </div>
+      </a>
+
+      <a class="yt-card" href="https://www.youtube.com/watch?v=pvmlbJAEKeI" target="_blank" rel="noopener">
+        <div class="yt-thumb">
+          <img src="https://i.ytimg.com/vi/pvmlbJAEKeI/mqdefault.jpg" alt="UFC 298" />
+          <span class="yt-channel-badge">TVN 스포츠</span>
+          <div class="yt-play">▶</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-event">UFC 298</div>
+          <div class="yt-title">볼카노프스키 vs. 토파우리아 전경기</div>
+        </div>
+      </a>
+
+      <a class="yt-card" href="https://www.youtube.com/watch?v=okdaKz0tsA4" target="_blank" rel="noopener">
+        <div class="yt-thumb">
+          <img src="https://i.ytimg.com/vi/okdaKz0tsA4/mqdefault.jpg" alt="UFC Fight Night" />
+          <span class="yt-channel-badge">TVN 스포츠</span>
+          <div class="yt-play">▶</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-event">UFC Fight Night</div>
+          <div class="yt-title">막스 할로웨이 vs. 아르놀드 알렌</div>
+        </div>
+      </a>
+
+      <a class="yt-card" href="https://www.youtube.com/watch?v=elaIMmUVofI" target="_blank" rel="noopener">
+        <div class="yt-thumb">
+          <img src="https://i.ytimg.com/vi/elaIMmUVofI/mqdefault.jpg" alt="UFC Fight Night" />
+          <span class="yt-channel-badge">TVN 스포츠</span>
+          <div class="yt-play">▶</div>
+        </div>
+        <div class="yt-info">
+          <div class="yt-event">UFC Fight Night</div>
+          <div class="yt-title">뒤플레시 vs. 로버트 위태커</div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- 텍스트 뉴스 헤드라인 -->
+  <div class="news-headline-section">
+    <div class="section-title">뉴스 헤드라인</div>
+    <div class="headline-list">
+
+      <div class="headline-item">
+        <div class="headline-num">1</div>
+        <div class="headline-category">속보</div>
+        <div class="headline-text"><strong>존 존스, UFC 309 KO 방어 성공</strong> — 헤비급 챔피언 존 존스가 스티프 미오치치를 3라운드 KO로 꺾으며 통산 12번째 타이틀 방어에 성공했다.</div>
+        <div class="headline-time">2시간 전</div>
+      </div>
+
+      <div class="headline-item">
+        <div class="headline-num">2</div>
+        <div class="headline-category">인터뷰</div>
+        <div class="headline-text"><strong>이슬람 마카체프 "다음 상대는 찰스 올리베이라"</strong> — 라이트급 챔피언이 파이트 위크 인터뷰에서 차기 방어전 상대로 올리베이라를 지목했다.</div>
+        <div class="headline-time">4시간 전</div>
+      </div>
+
+      <div class="headline-item">
+        <div class="headline-num">3</div>
+        <div class="headline-category">컴백</div>
+        <div class="headline-text"><strong>코너 맥그리거, 2026년 복귀 공식화</strong> — 아일랜드의 파이터가 소셜미디어를 통해 8월 복귀를 공식 선언. 상대는 미정.</div>
+        <div class="headline-time">6시간 전</div>
+      </div>
+
+      <div class="headline-item">
+        <div class="headline-num">4</div>
+        <div class="headline-category">랭킹</div>
+        <div class="headline-text"><strong>파운드포파운드 랭킹 업데이트</strong> — 드라이커스 뒤플레시가 KO 연속 이후 P4P 5위로 급상승. 마카체프 1위 유지.</div>
+        <div class="headline-time">8시간 전</div>
+      </div>
+
+      <div class="headline-item">
+        <div class="headline-num">5</div>
+        <div class="headline-category">부상</div>
+        <div class="headline-text"><strong>숀 오말리, 판정패 이후 손 수술 예정</strong> — 바텀웨이트 전 챔피언이 경기 중 손 부상을 입어 수술 계획 중. 복귀는 내년 초 예상.</div>
+        <div class="headline-time">10시간 전</div>
+      </div>
+
+      <div class="headline-item">
+        <div class="headline-num">6</div>
+        <div class="headline-category">계약</div>
+        <div class="headline-text"><strong>카마루 우스만, UFC와 새 계약 체결</strong> — '나이지리안 나이트메어'가 5경기 규모의 새 계약을 체결하며 웰터급 타이틀 재도전 의지를 밝혔다.</div>
+        <div class="headline-time">12시간 전</div>
+      </div>
+
+      <div class="headline-item">
+        <div class="headline-num">7</div>
+        <div class="headline-category">분석</div>
+        <div class="headline-text"><strong>페레이라 vs. 프로차즈카 II 프리뷰</strong> — 1차전에서 극적인 역전승을 거둔 알렉스 페레이라, 라이트헤비급 타이틀 2차 방어에 나선다. 승률 분석.</div>
+        <div class="headline-time">어제</div>
+      </div>
+
+      <div class="headline-item">
+        <div class="headline-num">8</div>
+        <div class="headline-category">국내</div>
+        <div class="headline-text"><strong>한국 파이터 최두호, UFC 복귀전 날짜 확정</strong> — '코리안 슈퍼보이' 최두호가 UFC Fight Night 245에서 브라이언 오르테가와 맞붙는다.</div>
+        <div class="headline-time">어제</div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 하단 3단 콘텐츠 -->
+  <div class="bottom-grid">
+
+    <!-- 파운드포파운드 랭킹 -->
+    <div class="content-card">
+      <div class="box-header">
+        <span class="box-header-icon">👑</span>
+        <span class="box-header-title">파운드포파운드 랭킹</span>
+      </div>
+      <div class="weight-tabs">
+        <div class="weight-tab active">남자</div>
+        <div class="weight-tab">여자</div>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num">1</span>
+        <div class="fighter-photo-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Islam_Makhachev_2023.jpg"
+               onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Islam+Makhachev&background=1a6e3a&color=fff&size=40&bold=true&rounded=true'" alt="Islam Makhachev" />
+        </div>
+        <span class="rank-name">🇷🇺 이슬람 마카체프</span>
+        <span class="rank-record">27-1-0</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num">2</span>
+        <div class="fighter-photo-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Jon_Jones_in_2014_%28cropped%29.jpg"
+               onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Jon+Jones&background=c8102e&color=fff&size=40&bold=true&rounded=true'" alt="Jon Jones" />
+        </div>
+        <span class="rank-name">🇺🇸 존 존스</span>
+        <span class="rank-record">27-1-0</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num">3</span>
+        <div class="fighter-photo-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Alex_Pereira_UFC_300.png"
+               onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Alex+Pereira&background=2244aa&color=fff&size=40&bold=true&rounded=true'" alt="Alex Pereira" />
+        </div>
+        <span class="rank-name">🇧🇷 알렉스 페레이라</span>
+        <span class="rank-record">10-2-0</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num">4</span>
+        <div class="fighter-photo-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Alexander_Volkanovski_at_UFC_232.jpg"
+               onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Alexander+Volkanovski&background=006633&color=fff&size=40&bold=true&rounded=true'" alt="Alexander Volkanovski" />
+        </div>
+        <span class="rank-name">🇦🇺 알렉산더 볼카노프스키</span>
+        <span class="rank-record">26-4-0</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num">5</span>
+        <div class="fighter-photo-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/6/69/IMG-Dricus-Duplessis.jpg"
+               onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Dricus+du+Plessis&background=ff6600&color=fff&size=40&bold=true&rounded=true'" alt="Dricus du Plessis" />
+        </div>
+        <span class="rank-name">🇿🇦 드라이커스 뒤플레시</span>
+        <span class="rank-record">22-4-0</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num">6</span>
+        <div class="fighter-photo-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/1/12/Israel_Adesanya_at_UFC_230.jpg"
+               onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Israel+Adesanya&background=333399&color=fff&size=40&bold=true&rounded=true'" alt="Israel Adesanya" />
+        </div>
+        <span class="rank-name">🇳🇿 이스라엘 아데산야</span>
+        <span class="rank-record">24-4-0</span>
+      </div>
+      <div class="rank-item">
+        <span class="rank-num">7</span>
+        <div class="fighter-photo-wrap">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/0/05/Charles_do_Bronxs_%28cropped%29.jpg"
+               onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=Charles+Oliveira&background=009900&color=fff&size=40&bold=true&rounded=true'" alt="Charles Oliveira" />
+        </div>
+        <span class="rank-name">🇧🇷 찰스 올리베이라</span>
+        <span class="rank-record">34-10-0</span>
+      </div>
+      <button class="more-btn">전체 랭킹 보기 →</button>
+    </div>
+
+    <!-- 파이터 SNS 피드 -->
+    <div class="content-card">
+      <div class="box-header">
+        <span class="box-header-icon">📣</span>
+        <span class="box-header-title">파이터 SNS 피드</span>
+        <span class="live-badge" style="margin-left:auto"><span class="live-dot"></span>LIVE</span>
+      </div>
+      <div class="box-body" style="padding:0">
+
+        <div class="tweet-item">
+          <div class="tweet-header">
+            <div class="tweet-avatar">JJ</div>
+            <div>
+              <div class="tweet-name">존 존스</div>
+              <div class="tweet-handle">@JonnyBones</div>
+            </div>
+            <span class="tweet-time">1h</span>
+          </div>
+          <div class="tweet-body">Grateful for the fans tonight. Another chapter written. Nobody can stop what God has planned. 🙏 #UFC311</div>
+        </div>
+
+        <div class="tweet-item">
+          <div class="tweet-header">
+            <div class="tweet-avatar" style="background:#1a6e3a">IM</div>
+            <div>
+              <div class="tweet-name">이슬람 마카체프</div>
+              <div class="tweet-handle">@MAKHACHEV_MMA</div>
+            </div>
+            <span class="tweet-time">2h</span>
+          </div>
+          <div class="tweet-body">Thank you team AKA. Next is Oliveira. Everyone knows. 🦅</div>
+        </div>
+
+        <div class="tweet-item">
+          <div class="tweet-header">
+            <div class="tweet-avatar" style="background:#444">CM</div>
+            <div>
+              <div class="tweet-name">코너 맥그리거</div>
+              <div class="tweet-handle">@TheNotoriousMMA</div>
+            </div>
+            <span class="tweet-time">5h</span>
+          </div>
+          <div class="tweet-body">August. The return. The king comes back to his kingdom. You're all not ready. 👑 #THENOTORIOUS</div>
+        </div>
+
+        <div class="tweet-item">
+          <div class="tweet-header">
+            <div class="tweet-avatar" style="background:#2244aa">AP</div>
+            <div>
+              <div class="tweet-name">알렉스 페레이라</div>
+              <div class="tweet-handle">@AlexPereiraUFC</div>
+            </div>
+            <span class="tweet-time">7h</span>
+          </div>
+          <div class="tweet-body">Prochazka wants war again? Come on. I'll finish it faster this time. Poatan never sleeps. 🔥</div>
+        </div>
+
+      </div>
+      <button class="more-btn">더 많은 피드 →</button>
+    </div>
+
+    <!-- UFC 통계 -->
+    <div class="content-card">
+      <div class="box-header">
+        <span class="box-header-icon">📊</span>
+        <span class="box-header-title">UFC 2026 시즌 통계</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-value">47</div>
+          <div class="stat-label">올해 이벤트</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">38%</div>
+          <div class="stat-label">KO/TKO 비율</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">22%</div>
+          <div class="stat-label">서브미션 비율</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">40%</div>
+          <div class="stat-label">판정 비율</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">213</div>
+          <div class="stat-label">올해 경기 수</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value">2.4초</div>
+          <div class="stat-label">평균 KO 시간</div>
+        </div>
+      </div>
+      <div class="box-header" style="margin-top:8px; border-top:1px solid #1e1e35; border-bottom:none">
+        <span class="box-header-icon">🎬</span>
+        <span class="box-header-title">주요 하이라이트 장면</span>
+      </div>
+      <div class="hl-strip">
+
+        <a class="hl-card" href="https://www.youtube.com/watch?v=i-g9o3KKzGY" target="_blank" rel="noopener">
+          <div class="hl-thumb">
+            <img src="https://i.ytimg.com/vi/i-g9o3KKzGY/mqdefault.jpg" alt="존 존스" />
+            <div class="hl-play">▶</div>
+          </div>
+          <div class="hl-title">존 존스 KO 순간 (UFC 309)</div>
+        </a>
+
+        <a class="hl-card" href="https://www.youtube.com/watch?v=Riph0CH_ckU" target="_blank" rel="noopener">
+          <div class="hl-thumb">
+            <img src="https://i.ytimg.com/vi/Riph0CH_ckU/mqdefault.jpg" alt="페레이라" />
+            <div class="hl-play">▶</div>
+          </div>
+          <div class="hl-title">페레이라 전체 KO 모음</div>
+        </a>
+
+        <a class="hl-card" href="https://www.youtube.com/watch?v=3kpkdP9q3go" target="_blank" rel="noopener">
+          <div class="hl-thumb">
+            <img src="https://i.ytimg.com/vi/3kpkdP9q3go/mqdefault.jpg" alt="마카체프" />
+            <div class="hl-play">▶</div>
+          </div>
+          <div class="hl-title">마카체프 서브미션 모음</div>
+        </a>
+
+        <a class="hl-card" href="https://www.youtube.com/watch?v=4jSNROS_ET0" target="_blank" rel="noopener">
+          <div class="hl-thumb">
+            <img src="https://i.ytimg.com/vi/4jSNROS_ET0/mqdefault.jpg" alt="뒤플레시" />
+            <div class="hl-play">▶</div>
+          </div>
+          <div class="hl-title">뒤플레시 하이라이트</div>
+        </a>
+
+        <a class="hl-card" href="https://www.youtube.com/watch?v=pFqMa58x48Q" target="_blank" rel="noopener">
+          <div class="hl-thumb">
+            <img src="https://i.ytimg.com/vi/pFqMa58x48Q/mqdefault.jpg" alt="UFC 베스트" />
+            <div class="hl-play">▶</div>
+          </div>
+          <div class="hl-title">UFC 2024 베스트 피니시</div>
+        </a>
+
+      </div>
+      <button class="more-btn">통계 더보기 →</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- ────────────── 푸터 ────────────── -->
+<footer>
+  <div class="footer-links">
+    <a href="#">뉴스</a>
+    <a href="#">경기 결과</a>
+    <a href="#">일정</a>
+    <a href="#">랭킹</a>
+    <a href="#">파이터</a>
+    <a href="#">문의</a>
+  </div>
+  <div>© 2026 UFC ZONE · 개인 팬사이트 · UFC®는 Zuffa, LLC의 등록 상표입니다.</div>
+</footer>
+
+<!-- ────────────── JavaScript ────────────── -->
+<script>
+  // ── 시계 ──
+  function updateClock() {
+    const now = new Date();
+
+    const kstOptions = { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+    const etOptions  = { timeZone: 'America/New_York', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false };
+
+    document.getElementById('clockKST').textContent = now.toLocaleTimeString('ko-KR', kstOptions);
+    document.getElementById('clockET').textContent  = now.toLocaleTimeString('en-US', etOptions);
+
+    const dateOptions = { timeZone: 'Asia/Seoul', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short' };
+    const dateStr = now.toLocaleDateString('ko-KR', dateOptions);
+    document.getElementById('clockDate').textContent = dateStr;
+  }
+  updateClock();
+  setInterval(updateClock, 1000);
+
+  // ── 캐러셀 ──
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dotsContainer = document.getElementById('dots');
+  let current = 0;
+  let timer;
+
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => goTo(i);
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    dotsContainer.children[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    dotsContainer.children[current].classList.add('active');
+    resetTimer();
+  }
+
+  function moveSlide(dir) { goTo(current + dir); }
+
+  function resetTimer() {
+    clearInterval(timer);
+    timer = setInterval(() => goTo(current + 1), 5000);
+  }
+
+  resetTimer();
+
+  // ── 검색 ──
+  function doSearch() {
+    const q = document.getElementById('searchInput').value.trim();
+    if (q) alert(`"${q}" 검색 기능은 준비 중입니다.`);
+  }
+
+  function setSearch(val) {
+    document.getElementById('searchInput').value = val;
+    document.getElementById('searchInput').focus();
+  }
+
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  // ── 체중 탭 ──
+  document.querySelectorAll('.weight-tab').forEach(tab => {
+    tab.addEventListener('click', function() {
+      document.querySelectorAll('.weight-tab').forEach(t => t.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
